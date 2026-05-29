@@ -4,7 +4,7 @@ sam3_pseudo_label:
   output: output/sam3_box_segmentation
   clean_output: true
 
-  ls_local_root: /home/sjb/sam3
+  ls_local_root: /home/sjb/battery_detection
   ls_path_prefix: ""
   ls_image_mode: source
   ls_image_subdir: ls_images
@@ -19,9 +19,9 @@ sam3_pseudo_label:
   coco_file_name_mode: name
 
   sam3_backend: auto
-  sam3_repo_dir: /home/sjb/sam3/models/sam3-main
-  sam3_checkpoint: /home/sjb/sam3/models/sam3/sam3.pt
-  sam3_model: /home/sjb/sam3/models/sam3
+  sam3_repo_dir: /home/sjb/battery_detection/src/models/sam3-main
+  sam3_checkpoint: /home/sjb/battery_detection/src/models/sam3/sam3.pt
+  sam3_model: /home/sjb/battery_detection/src/models/sam3
 
   device: cuda:0
   autocast_dtype: bfloat16

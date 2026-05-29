@@ -13,7 +13,7 @@ echo ""
 # 配置参数
 CONTAINER_NAME="label-studio-sam3"
 PORT="8080"
-HOST_PATH="/home/sjb/sam3"
+HOST_PATH="/home/sjb/battery_detection"
 CONTAINER_PATH="/label-studio/files"
 JSON_PATH="${HOST_PATH}/output/sam3_pseudo_test/labelstudio.json"
 
@@ -22,9 +22,9 @@ if [ ! -f "$JSON_PATH" ]; then
     echo "❌ 错误: 找不到JSON文件"
     echo "   期望路径: $JSON_PATH"
     echo ""
-    echo "请先运行 make_pseudo_label_sam3.py 生成JSON:"
-    echo "  cd /home/sjb/sam3"
-    echo "  python scripts/make_pseudo_label_sam3.py --config configs/dataset/sam3_pseudo_label.yaml"
+    echo "请先运行 make_pseudo_label.py 生成JSON:"
+    echo "  cd /home/sjb/battery_detection"
+    echo "  python scripts/pseudo_label/make_pseudo_label.py --config configs/pseudo_label/sam3_pseudo_label.yaml"
     exit 1
 fi
 
@@ -115,4 +115,3 @@ echo ""
 echo "📋 查看日志命令:"
 echo "   docker logs -f $CONTAINER_NAME"
 echo ""
-

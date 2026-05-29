@@ -1,6 +1,6 @@
-source_json: labelstudio_data/result.json
-output_dir: outputs/datasets/images
-images_dir: data/merged_images
+source_json: labelstudio_data/result_no_tint.json
+output_dir: outputs/datasets/images_no_tint_v2
+images_dir: data/battery_tint_ring_images
 train_ratio: 0.9
 valid_ratio: 0.1
 test_ratio: 0.0

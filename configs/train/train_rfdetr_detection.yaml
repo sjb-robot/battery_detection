@@ -5,7 +5,7 @@
 dataset_dir: outputs/datasets/images
 
 # 训练输出目录，RF-DETR 会在这里写 checkpoint 和训练日志。
-output_dir: outputs/training/rfdetr_detection_small_v1
+output_dir: checkpoint/rfdetr_my_weight/rfdetr_detection_small_v1
 
 # 模型尺寸：nano / small / medium / large。
 size: small

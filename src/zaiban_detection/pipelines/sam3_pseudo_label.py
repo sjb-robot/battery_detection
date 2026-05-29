@@ -47,8 +47,8 @@ class SAM3PseudoLabelConfig:
     coco_file_name_mode: str = "name"
 
     sam3_backend: str = "official"
-    sam3_repo_dir: str = "/home/sjb/sam3"
-    sam3_checkpoint: str = "/home/sjb/sam3/models/sam3.pt"
+    sam3_repo_dir: str = "/home/sjb/battery_detection/src/models/sam3-main"
+    sam3_checkpoint: str = "/home/sjb/battery_detection/src/models/sam3/sam3.pt"
     sam3_model: str = "facebook/sam3"
 
     device: str = "cuda:0"

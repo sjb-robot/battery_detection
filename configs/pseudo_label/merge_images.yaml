@@ -1,7 +1,7 @@
 src_dirs:
-  - data/object_detection_battery_box/20260526_105135/rgb
-  - data/object_detection_battery_box/20260526_103613/rgb
-output: data/merged_box_images
+  - data/circle_seg_on_final_batteries/20260529_101844/rgb
+  - data/circle_seg_on_final_batteries/20260529_103653/rgb
+output: data/battery_tint_ring_images
 prefix: ""
 digits: 6
 start: 0

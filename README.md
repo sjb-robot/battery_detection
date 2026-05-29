@@ -36,59 +36,25 @@ pip install rfdetr
 pip install pycocotools accelerate  onnx onnxruntime-gpu pillow numpy opencv-python matplotlib supervision
 
 ```
+```bash
+# 建议：Python 3.12+
+conda create -n your_env_name python=3.12 -y
+conda activate your_env_name
+```
 ### 2) 伪标注（Qwen + SAM2/Qwen+阈值分割/rfdetr）
 
 脚本位置：src/zaiban_detection/core
 ## 示例 1 ：Qwen + SAM2 
 
 ```bash
-python src/zaiban_detection/core/make_pseudo_label.py \
-  --method qwen_sam2 \
-  --input /home/sjb/zaiban_detection_Project/data/source_image \
-  --output /home/sjb/zaiban_detection_Project/outputs/pseudo_labels/qwen_sam2_run1 \
-  --qwen_model Qwen3-VL-2B-Instruct \
-  --sam_model modul_sam2.1-hiera-large \
-  --ls_local_root /home/sjb/zaiban_detection_Project \
-  --ls_image_mode source \
-  --clean_output
-```
-
-## 示例 2 ：Qwen +阈值分割
-
-```bash
-
-python src/zaiban_detection/core/make_pseudo_label.py \
-  --method qwen_threshold \
-  --input /home/sjb/zaiban_detection_Project/data/source_image \
-  --output /home/sjb/zaiban_detection_Project/outputs/pseudo_labels/qwen_threshold_run1 \
-  --qwen_model Qwen3-VL-2B-Instruct \
-  --detect_query "detect the rough bounding box of the workpiece" \
-  --threshold_value 75 \
-  --open_ksize 3 \
-  --close_ksize 3 \
-  --ls_local_root /home/sjb/zaiban_detection_Project \
-  --ls_image_mode source \
-  --clean_output
+python scripts/pseudo_label/make_pseudo_label.py --config configs/pseudo_label/pseudo_label_versions.yaml --version sam3_seg_v1
 ```
 
 ## 示例 3 ：RF-DETR 
 
+```bash
+python scripts/pseudo_label/make_pseudo_label.py --config configs/pseudo_label/pseudo_label_versions.yaml --version rfdetr_det_v1
 ```
-python src/zaiban_detection/core/make_pseudo_label.py \
-  --method rfdetr \
-  --input /home/sjb/zaiban_detection_Project/data/source_image \
-  --output /home/sjb/zaiban_detection_Project/outputs/pseudo_labels/rfdetr_run1 \
-  --model_path /home/sjb/zaiban_detection_Project/outputs/training/rfdetr_seg_small_v1/checkpoint_best_total.pth \
-  --rfdetr_backend pth \
-  --rfdetr_task segmentation \
-  --size small \
-  --rfdetr_threshold 0.5 \
-  --ls_local_root /home/sjb/zaiban_detection_Project \
-  --ls_image_mode source \
-  --optimize \
-  --clean_output
-```
-
 输出内容：
 
 - masks/：每个实例对应一张二值 mask
@@ -101,8 +67,8 @@ python src/zaiban_detection/core/make_pseudo_label.py \
 ```bash
 docker run -it --rm \
   -p 8080:8080 \
-  -v /home/sjb/zaiban_detection_Project:/label-studio/files \
-  -v /home/sjb/zaiban_detection_Project/labelstudio_data:/label-studio/data \
+  -v /home/sjb/battery_detection:/label-studio/files \
+  -v /home/sjb/battery_detection/labelstudio_data:/label-studio/data \
   -e LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true \
   -e LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT=/label-studio/files \
   heartexlabs/label-studio:latest
@@ -110,37 +76,16 @@ docker run -it --rm \
 ---
 ### 4) 导出标注转换为 RF-DETR 可训练 COCO split 结构
 
-脚本位置：
-/home/sjb/zaiban_detection_Project/scripts/coco_split.py
-
 示例：
 
 ```bash
-python scripts/coco_split.py \
-  --source_json /home/sjb/zaiban_detection_Project/labelstudio_data/result.json \
-  --output_dir /home/sjb/zaiban_detection_Project/outputs/datasets/images \
-  --images_dir data/20260522_103527/rgb/right_hand_right_camera \
-  --train_ratio 0.9 \
-  --valid_ratio 0.1 \
-  --test_ratio 0
+python scripts/pseudo_label/coco_split.py  --config configs/pseudo_label/coco_split.yaml
 ```
 ### 5) 开始训练
 
-```bash 
-python src/zaiban_detection/core/train_rfdetr.py \
-  --dataset_dir /home/sjb/zaiban_detection_Project/outputs/datasets/images \
-  --output_dir /home/sjb/zaiban_detection_Project/outputs/training/rfdetr_seg_small_v2_detection \
-  --size small \
-  --epochs 100 \
-  --batch_size 4 \
-  --grad_accum_steps 4 \
-  --lr 5e-5 \
-  --segmentation \
-  --pretrain_weights /home/sjb/zaiban_detection_Project/outputs/training/rfdetr_seg_small_v1_detection/checkpoint_best_total.pth 
-  #检测模型不用带 --segemntation参数
-  #用自己训练的模型权重采用pretrain_weights，否则默认是官方权重
+```bash
+python scripts/train/train_rfdetr.py --config configs/train/train_rfdetr_segmentation.yaml
 ```
-
 ### 6) 导出 ONNX
 
 ```bash
@@ -176,6 +121,11 @@ python tests/test_rfdetr.py \
 --input_shape 800 1280 \
 --output_image  tests/output/pth_small_center_camera_test_image_v2/
 ```
+```bash
+python scripts/test/test_rfdetr.py  --config configs/inference/rfdetr_inference.yaml --version pth_segmentation_v1
+```
+
+
 ### onnx图像推理
 ``` bash 
 python tests/test_rfdetr.py \

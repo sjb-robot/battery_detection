@@ -10,7 +10,7 @@ active_version: pth_detection_v1
 
 common:
   # 输入图片：支持单张图片、图片目录或 txt 清单。
-  image: outputs/datasets/images/valid
+  image: outputs/datasets/images_no_tint/test
 
   # 通用任务参数。
   task: detection
@@ -34,7 +34,7 @@ common:
   verbose: false
 
   # 输出路径：只在实际运行脚本时写入 test/output。
-  output_image: test/output/rfdetr_inference
+  output_image: test/output/rfdetr_no_tint_inference_v1_05291640
   output_json: test/output/rfdetr_inference_summary.json
   save_visualization: true
 
@@ -43,24 +43,24 @@ versions:
   pth_detection_v1:
     backend: pth
     task: detection
-    model_path: outputs/training/rfdetr_detection_small_v1/checkpoint_best_total.pth
+    model_path: checkpoint/rfdetr_my_weight/rfdetr_detection_small_v1/checkpoint_best_total.pth
 
   # PTH 实例分割模型测试。
   pth_segmentation_v1:
     backend: pth
     task: segmentation
-    model_path: outputs/training/rfdetr_seg_small_v1/checkpoint_best_total.pth
+    model_path: checkpoint/rfdetr_my_weight/rfdetr_seg_small_no_tint_v1/checkpoint_best_total.pth
 
   # ONNX 检测模型测试。
   onnx_detection_v1:
     backend: onnx
     task: detection
-    model_path: outputs/onnx/RFDETRSMALL_onnx_detection_v1/inference_model.onnx
+    model_path: 
     optimize: false
 
   # TensorRT 检测模型测试。
   trt_detection_v1:
     backend: trt
     task: detection
-    model_path: outputs/trt/RFDETRSMALL_onnx_detection_v1/inference_model.engine
+    model_path: 
     optimize: false

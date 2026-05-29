@@ -9,12 +9,12 @@
 # 2. 这里的 model_path / checkpoint 只填写已有文件路径，不在配置里生成权重文件。
 # 3. output 目录名建议和 version 保持一致，方便区分实验批次。
 
-active_version: sam3_box_seg_v1
+active_version: sam3_seg_v1
 
 common:
   # 数据输入与 Label Studio 相关路径。
-  input: data/merged_images
-  ls_local_root: /home/sjb/sam3
+  input: data/battery_tint_ring_images
+  ls_local_root: /home/sjb/battery_detection
   ls_path_prefix: ""
   ls_image_mode: source
   ls_image_subdir: ls_images
@@ -25,7 +25,7 @@ common:
   ls_poly_from_name: polygon
 
   # 统一类别名，也会写入 COCO categories。
-  class_name: box
+  class_name: ellipse
   coco_file_name_mode: name
 
   # 导出模式：annotations 表示已完成标注，predictions 表示预标注。
@@ -90,10 +90,12 @@ versions:
   sam3_seg_v1:
     method: sam3
     task: segmentation
-    output: outputs/pseudo_labels/sam3_battery_box_seg_v1
+    output: outputs/pseudo_labels/sam3_ring_seg_merge_image_v1
     #  text_prompt: white circle on black material 
     #  text_prompt: "The entire grey box containing black materials"
-    text_prompt: "The entire grey box containing black materials"
+    #  text_prompt: " shiny circular metal battery electrode"
+    #  text_prompt: " circular metal battery contact"
+    text_prompt: "circular metal battery contact"
     score_threshold: 0.5
     mask_threshold: 0.2
 

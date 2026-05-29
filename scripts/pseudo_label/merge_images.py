@@ -13,12 +13,12 @@ import sys
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = PROJECT_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from sam3.config import parse_args_with_config  # noqa: E402
+from zaiban_detection.config import parse_args_with_config  # noqa: E402
 
 
 DEFAULT_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp", ".webp")
@@ -37,7 +37,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "-o",
         "--output",
-        required=True,
         type=Path,
         help="合并后的输出目录。",
     )
@@ -118,25 +117,30 @@ def copy_with_sequential_names(
 
 def main() -> None:
     args = parse_args()
+    src_dirs = [Path(src_dir) for src_dir in args.src_dirs]
+    output = Path(args.output) if args.output else None
+
     if not args.src_dirs:
         raise SystemExit("No source folders provided. Use positional folders or set src_dirs in YAML.")
+    if output is None:
+        raise SystemExit("No output folder provided. Use --output or set output in YAML.")
 
     extensions = normalize_extensions(args.extensions)
-    images = collect_images(args.src_dirs, extensions, recursive=not args.non_recursive)
+    images = collect_images(src_dirs, extensions, recursive=not args.non_recursive)
 
     if not images:
         raise SystemExit("No images found in the source folders.")
 
-    ensure_clean_output_dir(args.output, extensions)
+    ensure_clean_output_dir(output, extensions)
     copy_with_sequential_names(
         images=images,
-        output_dir=args.output,
+        output_dir=output,
         prefix=args.prefix,
         digits=args.digits,
         start=args.start,
     )
 
-    print(f"Merged {len(images)} image(s) into: {args.output}")
+    print(f"Merged {len(images)} image(s) into: {output}")
     print(f"First file: {args.prefix}{args.start:0{args.digits}d}{images[0].suffix.lower()}")
     last_index = args.start + len(images) - 1
     print(f"Last file : {args.prefix}{last_index:0{args.digits}d}{images[-1].suffix.lower()}")
