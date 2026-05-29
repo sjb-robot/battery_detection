@@ -1,0 +1,7 @@
+source_json: labelstudio_data/result.json
+output_dir: outputs/datasets/images
+images_dir: data/merged_images
+train_ratio: 0.9
+valid_ratio: 0.1
+test_ratio: 0.0
+seed: 42

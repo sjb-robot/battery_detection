@@ -1,0 +1,14 @@
+src_dirs:
+  - data/object_detection_battery_box/20260526_105135/rgb
+  - data/object_detection_battery_box/20260526_103613/rgb
+output: data/merged_box_images
+prefix: ""
+digits: 6
+start: 0
+extensions:
+  - .jpg
+  - .jpeg
+  - .png
+  - .bmp
+  - .webp
+non_recursive: false

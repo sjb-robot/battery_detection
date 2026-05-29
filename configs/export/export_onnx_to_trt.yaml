@@ -1,0 +1,5 @@
+onnx_model: outputs/onnx/RFDETRSMALL_onnx_detection_v1/inference_model.onnx
+output_engine: outputs/trt/RFDETRSMALL_onnx_detection_v1/inference_model.engine
+workspace_mb: 4096
+fp16: true
+verbose: true

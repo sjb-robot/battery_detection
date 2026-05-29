@@ -1,0 +1,130 @@
+# 统一伪标注配置。
+# 入口脚本：scripts/pseudo_label/make_pseudo_label.py
+# 切换版本：--version <name>
+#
+# 命名规则说明：
+# 1. 模型权重和导出文件建议统一按
+#    {model}_{task}_{dataset}_{version}_{metric}_{date}.{ext}
+#    来命名，便于回溯训练来源和评估结果。
+# 2. 这里的 model_path / checkpoint 只填写已有文件路径，不在配置里生成权重文件。
+# 3. output 目录名建议和 version 保持一致，方便区分实验批次。
+
+active_version: sam3_box_seg_v1
+
+common:
+  # 数据输入与 Label Studio 相关路径。
+  input: data/merged_images
+  ls_local_root: /home/sjb/sam3
+  ls_path_prefix: ""
+  ls_image_mode: source
+  ls_image_subdir: ls_images
+
+  # Label Studio 控件名称，要和标注界面 XML 保持一致。
+  ls_to_name: image
+  ls_rect_from_name: bbox
+  ls_poly_from_name: polygon
+
+  # 统一类别名，也会写入 COCO categories。
+  class_name: box
+  coco_file_name_mode: name
+
+  # 导出模式：annotations 表示已完成标注，predictions 表示预标注。
+  labelstudio_export_mode: annotations
+  labelstudio_result_origin: manual
+  labelstudio_lead_time: 0.0
+  labelstudio_ground_truth: false
+
+  # 输出目录控制。
+  clean_output: true
+  save_preview: true
+  save_masks: true
+  save_crops: false
+
+  # 统一设备默认值。
+  device: cuda:0
+
+  # 伪标注后处理参数。
+  bbox_padding: 0
+  min_box_size: 2
+  max_box_size: 0
+  min_mask_area: 20
+  max_mask_area: 0
+  min_polygon_area: 20.0
+  open_ksize: 3
+  close_ksize: 3
+  restrict_mask_to_bbox: false
+  use_mask_bbox_for_segmentation: true
+  polygon_epsilon_ratio: 0.001
+
+  # Qwen + SAM2 相关参数。
+  qwen_model: src/models/Qwen3-VL-2B-Instruct
+  sam_model: src/models/modul_sam2.1-hiera-large
+  qwen_max_new_tokens: 64
+  threshold_value: 75
+
+  # SAM3 相关参数。
+  sam3_backend: auto
+  sam3_repo_dir: src/models/sam3-main
+  sam3_checkpoint: src/models/sam3/sam3.pt
+  sam3_model: src/models/sam3
+  score_threshold: 0.5
+  mask_threshold: 0.2
+  autocast_dtype: bfloat16
+
+  # RF-DETR 相关参数。
+  rfdetr_backend: pth
+  rfdetr_task: detection
+  model_path: ""
+  size: small
+  rfdetr_threshold: 0.5
+  input_shape:
+    - 800
+    - 1280
+  num_select: null
+  providers: null
+  verbose: false
+  optimize: false
+
+versions:
+  # SAM3 分割版本。
+  sam3_seg_v1:
+    method: sam3
+    task: segmentation
+    output: outputs/pseudo_labels/sam3_battery_box_seg_v1
+    #  text_prompt: white circle on black material 
+    #  text_prompt: "The entire grey box containing black materials"
+    text_prompt: "The entire grey box containing black materials"
+    score_threshold: 0.5
+    mask_threshold: 0.2
+
+  # SAM3 检测版本。
+  sam3_det_v1:
+    method: sam3
+    task: detection
+    output: outputs/pseudo_labels/sam3_det_v1
+    text_prompt: "The entire grey box containing black materials"
+
+  # Qwen + SAM2 分割版本。
+  qwen_sam2_box_seg_v1:
+    method: qwen_sam2
+    task: detection
+    output: outputs/pseudo_labels/qwen_sam2_seg_v1
+    detect_query: "white circle on black material "
+
+  # RF-DETR 检测版本。
+  rfdetr_det_v1:
+    method: rfdetr
+    output: outputs/pseudo_labels/rfdetr_det_v1
+    model_path: outputs/training/rfdetr_detection_small_v1/checkpoint_best_total.pth
+    rfdetr_task: detection
+    rfdetr_threshold: 0.5
+    optimize: true
+
+  # RF-DETR 分割版本。
+  rfdetr_seg_v1:
+    method: rfdetr
+    output: outputs/pseudo_labels/rfdetr_seg_v1
+    model_path: outputs/training/rfdetr_seg_small_v1/checkpoint_best_total.pth
+    rfdetr_task: segmentation
+    rfdetr_threshold: 0.5
+    optimize: true

@@ -1,0 +1,12 @@
+checkpoint: outputs/training/rfdetr_detection_small_v1/checkpoint_best_total.pth
+output_dir: outputs/onnx/RFDETRSMALL_onnx_detection_v1
+task: detection
+size: small
+detection_only: false
+shape:
+  - 800
+  - 1280
+batch_size: 1
+opset_version: 17
+verbose: true
+allow_bicubic_antialias: false

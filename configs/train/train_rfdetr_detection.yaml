@@ -1,0 +1,27 @@
+# RF-DETR 检测训练配置。
+# 使用方式：python scripts/train/train_rfdetr.py --config configs/train/train_rfdetr_detection.yaml
+
+# coco_split.py 输出的数据集根目录，下面应包含 train/valid/test 子目录。
+dataset_dir: outputs/datasets/images
+
+# 训练输出目录，RF-DETR 会在这里写 checkpoint 和训练日志。
+output_dir: outputs/training/rfdetr_detection_small_v1
+
+# 模型尺寸：nano / small / medium / large。
+size: small
+
+# false 表示训练检测模型；true 表示训练实例分割模型。
+segmentation: false
+
+# 训练超参数。
+epochs: 50
+batch_size: 4
+grad_accum_steps: 4
+lr: 5.0e-5
+
+# 可选：用本地官方权重初始化；null 会触发 RF-DETR 自己的默认权重查找/下载逻辑。
+# 当前是 segmentation=false + size=small，所以使用 rf-detr-small.pth。
+pretrain_weights: checkpoint/rfdetr_official_weight/rf-detr-small.pth
+
+# 可选：断点续训 checkpoint。
+resume: null

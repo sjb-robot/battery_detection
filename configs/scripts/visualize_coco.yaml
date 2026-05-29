@@ -1,0 +1,10 @@
+coco_json: outputs/datasets/images/valid/_annotations.coco.json
+image_root: outputs/datasets/images/valid
+mode: all
+image_id: null
+file_name: null
+save_path: null
+save_dir: outputs/coco_visualize_result
+fig_w: 14
+fig_h: 10
+show_ann_id: false

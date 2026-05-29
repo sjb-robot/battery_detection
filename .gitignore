@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+
+# VS Code
+.vscode/
+
+# Data
+datasets/
+labelstudio_data/
+output/
+logs/
+checkpoint/
+src/models/
+data/
+
+# Training / inference outputs
+!outputs/.gitkeep
+robo_perception/
+robo_perception.egg-info/
+outputs/
+outputs/training/
+
+# Model files
+*.pth
+*.ckpt
+*.onnx
+*.tmp
+*.pt
+*.engine
+
+# Logs
+*.log
+*.jpg
+*.jpeg
+

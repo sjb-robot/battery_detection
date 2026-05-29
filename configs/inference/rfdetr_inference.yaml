@@ -1,0 +1,66 @@
+# 统一 RF-DETR 推理/计时配置。
+# 入口脚本：scripts/test/test_rfdetr.py
+# 切换版本：python scripts/test/test_rfdetr.py --version pth_detection_v1
+#
+# 文件命名建议：
+# 模型权重和导出文件统一按 {model}_{task}_{dataset}_{version}_{metric}_{date}.{ext}
+# 例如：rfdetr_detection_box_v1_map50_20260528.pth
+
+active_version: pth_detection_v1
+
+common:
+  # 输入图片：支持单张图片、图片目录或 txt 清单。
+  image: outputs/datasets/images/valid
+
+  # 通用任务参数。
+  task: detection
+  size: small
+  threshold: 0.6
+  input_shape:
+    - 800
+    - 1280
+  num_select: null
+
+  # 计时参数。
+  warmup_runs: 5
+  num_runs: 20
+  skip_first_n: 1
+  print_per_run: false
+
+  # PTH / TensorRT / ONNXRuntime 运行参数。
+  optimize: true
+  device: cuda:0
+  providers: null
+  verbose: false
+
+  # 输出路径：只在实际运行脚本时写入 test/output。
+  output_image: test/output/rfdetr_inference
+  output_json: test/output/rfdetr_inference_summary.json
+  save_visualization: true
+
+versions:
+  # PTH 检测模型测试。
+  pth_detection_v1:
+    backend: pth
+    task: detection
+    model_path: outputs/training/rfdetr_detection_small_v1/checkpoint_best_total.pth
+
+  # PTH 实例分割模型测试。
+  pth_segmentation_v1:
+    backend: pth
+    task: segmentation
+    model_path: outputs/training/rfdetr_seg_small_v1/checkpoint_best_total.pth
+
+  # ONNX 检测模型测试。
+  onnx_detection_v1:
+    backend: onnx
+    task: detection
+    model_path: outputs/onnx/RFDETRSMALL_onnx_detection_v1/inference_model.onnx
+    optimize: false
+
+  # TensorRT 检测模型测试。
+  trt_detection_v1:
+    backend: trt
+    task: detection
+    model_path: outputs/trt/RFDETRSMALL_onnx_detection_v1/inference_model.engine
+    optimize: false

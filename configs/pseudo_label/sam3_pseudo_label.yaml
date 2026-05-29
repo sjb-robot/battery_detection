@@ -1,0 +1,46 @@
+sam3_pseudo_label:
+  task: segmentation
+  input: data/merged_box_images
+  output: output/sam3_box_segmentation
+  clean_output: true
+
+  ls_local_root: /home/sjb/sam3
+  ls_path_prefix: ""
+  ls_image_mode: source
+  ls_image_subdir: ls_images
+
+  ls_to_name: image
+  ls_rect_from_name: bbox
+  ls_poly_from_name: polygon
+
+  class_name: box
+  labelstudio_export_mode: annotations
+  labelstudio_result_origin: manual
+  coco_file_name_mode: name
+
+  sam3_backend: auto
+  sam3_repo_dir: /home/sjb/sam3/models/sam3-main
+  sam3_checkpoint: /home/sjb/sam3/models/sam3/sam3.pt
+  sam3_model: /home/sjb/sam3/models/sam3
+
+  device: cuda:0
+  autocast_dtype: bfloat16
+
+  text_prompt: "The entire grey box containing black materials"
+  score_threshold: 0.5
+  mask_threshold: 0.2
+
+  bbox_padding: 0
+  min_box_size: 2
+  max_box_size: 0
+  min_mask_area: 20
+  max_mask_area: 0
+  open_ksize: 3
+  close_ksize: 2
+  restrict_mask_to_bbox: false
+  use_mask_bbox_for_segmentation: true
+  polygon_epsilon_ratio: 0.001
+
+  save_preview: true
+  save_masks: true
+  save_crops: false
